@@ -11,13 +11,8 @@ import (
 type FakePromQL struct {
 	DiscoverMetricsStub        func(context.Context, string, string, promql.MetricType) ([]promql.MetricInfo, error)
 	discoverMetricsMutex       sync.RWMutex
-	discoverMetricsArgsForCall []struct {
-		arg1 context.Context
-		arg2 string
-		arg3 string
-		arg4 promql.MetricType
-	}
-	discoverMetricsReturns struct {
+	discoverMetricsArgsForCall []FakePromQLDiscoverMetricsArgs
+	discoverMetricsReturns     struct {
 		result1 []promql.MetricInfo
 		result2 error
 	}
@@ -27,10 +22,8 @@ type FakePromQL struct {
 	}
 	GenerateQueriesStub        func(*promql.MetricInfo) []promql.QuerySuggestion
 	generateQueriesMutex       sync.RWMutex
-	generateQueriesArgsForCall []struct {
-		arg1 *promql.MetricInfo
-	}
-	generateQueriesReturns struct {
+	generateQueriesArgsForCall []FakePromQLGenerateQueriesArgs
+	generateQueriesReturns     struct {
 		result1 []promql.QuerySuggestion
 	}
 	generateQueriesReturnsOnCall map[int]struct {
@@ -38,10 +31,8 @@ type FakePromQL struct {
 	}
 	GetBestQueryStub        func([]promql.QuerySuggestion) promql.QuerySuggestion
 	getBestQueryMutex       sync.RWMutex
-	getBestQueryArgsForCall []struct {
-		arg1 []promql.QuerySuggestion
-	}
-	getBestQueryReturns struct {
+	getBestQueryArgsForCall []FakePromQLGetBestQueryArgs
+	getBestQueryReturns     struct {
 		result1 promql.QuerySuggestion
 	}
 	getBestQueryReturnsOnCall map[int]struct {
@@ -49,12 +40,8 @@ type FakePromQL struct {
 	}
 	GetMetricMetadataStub        func(context.Context, string, string) (*promql.MetricInfo, error)
 	getMetricMetadataMutex       sync.RWMutex
-	getMetricMetadataArgsForCall []struct {
-		arg1 context.Context
-		arg2 string
-		arg3 string
-	}
-	getMetricMetadataReturns struct {
+	getMetricMetadataArgsForCall []FakePromQLGetMetricMetadataArgs
+	getMetricMetadataReturns     struct {
 		result1 *promql.MetricInfo
 		result2 error
 	}
@@ -64,30 +51,54 @@ type FakePromQL struct {
 	}
 	ValidateQueryStub        func(context.Context, string, string) error
 	validateQueryMutex       sync.RWMutex
-	validateQueryArgsForCall []struct {
-		arg1 context.Context
-		arg2 string
-		arg3 string
-	}
-	validateQueryReturns struct {
+	validateQueryArgsForCall []FakePromQLValidateQueryArgs
+	validateQueryReturns     struct {
 		result1 error
 	}
 	validateQueryReturnsOnCall map[int]struct {
 		result1 error
 	}
 	invocations      map[string][][]interface{}
+	callOrder        []string
 	invocationsMutex sync.RWMutex
+}
+
+// FakePromQLDiscoverMetricsArgs holds the arguments of one call to DiscoverMetrics.
+type FakePromQLDiscoverMetricsArgs struct {
+	Arg1 context.Context
+	Arg2 string
+	Arg3 string
+	Arg4 promql.MetricType
+}
+
+// FakePromQLGenerateQueriesArgs holds the arguments of one call to GenerateQueries.
+type FakePromQLGenerateQueriesArgs struct {
+	Arg1 *promql.MetricInfo
+}
+
+// FakePromQLGetBestQueryArgs holds the arguments of one call to GetBestQuery.
+type FakePromQLGetBestQueryArgs struct {
+	Arg1 []promql.QuerySuggestion
+}
+
+// FakePromQLGetMetricMetadataArgs holds the arguments of one call to GetMetricMetadata.
+type FakePromQLGetMetricMetadataArgs struct {
+	Arg1 context.Context
+	Arg2 string
+	Arg3 string
+}
+
+// FakePromQLValidateQueryArgs holds the arguments of one call to ValidateQuery.
+type FakePromQLValidateQueryArgs struct {
+	Arg1 context.Context
+	Arg2 string
+	Arg3 string
 }
 
 func (fake *FakePromQL) DiscoverMetrics(arg1 context.Context, arg2 string, arg3 string, arg4 promql.MetricType) ([]promql.MetricInfo, error) {
 	fake.discoverMetricsMutex.Lock()
 	ret, specificReturn := fake.discoverMetricsReturnsOnCall[len(fake.discoverMetricsArgsForCall)]
-	fake.discoverMetricsArgsForCall = append(fake.discoverMetricsArgsForCall, struct {
-		arg1 context.Context
-		arg2 string
-		arg3 string
-		arg4 promql.MetricType
-	}{arg1, arg2, arg3, arg4})
+	fake.discoverMetricsArgsForCall = append(fake.discoverMetricsArgsForCall, FakePromQLDiscoverMetricsArgs{arg1, arg2, arg3, arg4})
 	stub := fake.DiscoverMetricsStub
 	fakeReturns := fake.discoverMetricsReturns
 	fake.recordInvocation("DiscoverMetrics", []interface{}{arg1, arg2, arg3, arg4})
@@ -117,7 +128,15 @@ func (fake *FakePromQL) DiscoverMetricsArgsForCall(i int) (context.Context, stri
 	fake.discoverMetricsMutex.RLock()
 	defer fake.discoverMetricsMutex.RUnlock()
 	argsForCall := fake.discoverMetricsArgsForCall[i]
-	return argsForCall.arg1, argsForCall.arg2, argsForCall.arg3, argsForCall.arg4
+	return argsForCall.Arg1, argsForCall.Arg2, argsForCall.Arg3, argsForCall.Arg4
+}
+
+func (fake *FakePromQL) DiscoverMetricsArgs() []FakePromQLDiscoverMetricsArgs {
+	fake.discoverMetricsMutex.RLock()
+	defer fake.discoverMetricsMutex.RUnlock()
+	args := make([]FakePromQLDiscoverMetricsArgs, len(fake.discoverMetricsArgsForCall))
+	copy(args, fake.discoverMetricsArgsForCall)
+	return args
 }
 
 func (fake *FakePromQL) DiscoverMetricsReturns(result1 []promql.MetricInfo, result2 error) {
@@ -149,9 +168,7 @@ func (fake *FakePromQL) DiscoverMetricsReturnsOnCall(i int, result1 []promql.Met
 func (fake *FakePromQL) GenerateQueries(arg1 *promql.MetricInfo) []promql.QuerySuggestion {
 	fake.generateQueriesMutex.Lock()
 	ret, specificReturn := fake.generateQueriesReturnsOnCall[len(fake.generateQueriesArgsForCall)]
-	fake.generateQueriesArgsForCall = append(fake.generateQueriesArgsForCall, struct {
-		arg1 *promql.MetricInfo
-	}{arg1})
+	fake.generateQueriesArgsForCall = append(fake.generateQueriesArgsForCall, FakePromQLGenerateQueriesArgs{arg1})
 	stub := fake.GenerateQueriesStub
 	fakeReturns := fake.generateQueriesReturns
 	fake.recordInvocation("GenerateQueries", []interface{}{arg1})
@@ -181,7 +198,15 @@ func (fake *FakePromQL) GenerateQueriesArgsForCall(i int) *promql.MetricInfo {
 	fake.generateQueriesMutex.RLock()
 	defer fake.generateQueriesMutex.RUnlock()
 	argsForCall := fake.generateQueriesArgsForCall[i]
-	return argsForCall.arg1
+	return argsForCall.Arg1
+}
+
+func (fake *FakePromQL) GenerateQueriesArgs() []FakePromQLGenerateQueriesArgs {
+	fake.generateQueriesMutex.RLock()
+	defer fake.generateQueriesMutex.RUnlock()
+	args := make([]FakePromQLGenerateQueriesArgs, len(fake.generateQueriesArgsForCall))
+	copy(args, fake.generateQueriesArgsForCall)
+	return args
 }
 
 func (fake *FakePromQL) GenerateQueriesReturns(result1 []promql.QuerySuggestion) {
@@ -215,9 +240,7 @@ func (fake *FakePromQL) GetBestQuery(arg1 []promql.QuerySuggestion) promql.Query
 	}
 	fake.getBestQueryMutex.Lock()
 	ret, specificReturn := fake.getBestQueryReturnsOnCall[len(fake.getBestQueryArgsForCall)]
-	fake.getBestQueryArgsForCall = append(fake.getBestQueryArgsForCall, struct {
-		arg1 []promql.QuerySuggestion
-	}{arg1Copy})
+	fake.getBestQueryArgsForCall = append(fake.getBestQueryArgsForCall, FakePromQLGetBestQueryArgs{arg1Copy})
 	stub := fake.GetBestQueryStub
 	fakeReturns := fake.getBestQueryReturns
 	fake.recordInvocation("GetBestQuery", []interface{}{arg1Copy})
@@ -247,7 +270,15 @@ func (fake *FakePromQL) GetBestQueryArgsForCall(i int) []promql.QuerySuggestion 
 	fake.getBestQueryMutex.RLock()
 	defer fake.getBestQueryMutex.RUnlock()
 	argsForCall := fake.getBestQueryArgsForCall[i]
-	return argsForCall.arg1
+	return argsForCall.Arg1
+}
+
+func (fake *FakePromQL) GetBestQueryArgs() []FakePromQLGetBestQueryArgs {
+	fake.getBestQueryMutex.RLock()
+	defer fake.getBestQueryMutex.RUnlock()
+	args := make([]FakePromQLGetBestQueryArgs, len(fake.getBestQueryArgsForCall))
+	copy(args, fake.getBestQueryArgsForCall)
+	return args
 }
 
 func (fake *FakePromQL) GetBestQueryReturns(result1 promql.QuerySuggestion) {
@@ -276,11 +307,7 @@ func (fake *FakePromQL) GetBestQueryReturnsOnCall(i int, result1 promql.QuerySug
 func (fake *FakePromQL) GetMetricMetadata(arg1 context.Context, arg2 string, arg3 string) (*promql.MetricInfo, error) {
 	fake.getMetricMetadataMutex.Lock()
 	ret, specificReturn := fake.getMetricMetadataReturnsOnCall[len(fake.getMetricMetadataArgsForCall)]
-	fake.getMetricMetadataArgsForCall = append(fake.getMetricMetadataArgsForCall, struct {
-		arg1 context.Context
-		arg2 string
-		arg3 string
-	}{arg1, arg2, arg3})
+	fake.getMetricMetadataArgsForCall = append(fake.getMetricMetadataArgsForCall, FakePromQLGetMetricMetadataArgs{arg1, arg2, arg3})
 	stub := fake.GetMetricMetadataStub
 	fakeReturns := fake.getMetricMetadataReturns
 	fake.recordInvocation("GetMetricMetadata", []interface{}{arg1, arg2, arg3})
@@ -310,7 +337,15 @@ func (fake *FakePromQL) GetMetricMetadataArgsForCall(i int) (context.Context, st
 	fake.getMetricMetadataMutex.RLock()
 	defer fake.getMetricMetadataMutex.RUnlock()
 	argsForCall := fake.getMetricMetadataArgsForCall[i]
-	return argsForCall.arg1, argsForCall.arg2, argsForCall.arg3
+	return argsForCall.Arg1, argsForCall.Arg2, argsForCall.Arg3
+}
+
+func (fake *FakePromQL) GetMetricMetadataArgs() []FakePromQLGetMetricMetadataArgs {
+	fake.getMetricMetadataMutex.RLock()
+	defer fake.getMetricMetadataMutex.RUnlock()
+	args := make([]FakePromQLGetMetricMetadataArgs, len(fake.getMetricMetadataArgsForCall))
+	copy(args, fake.getMetricMetadataArgsForCall)
+	return args
 }
 
 func (fake *FakePromQL) GetMetricMetadataReturns(result1 *promql.MetricInfo, result2 error) {
@@ -342,11 +377,7 @@ func (fake *FakePromQL) GetMetricMetadataReturnsOnCall(i int, result1 *promql.Me
 func (fake *FakePromQL) ValidateQuery(arg1 context.Context, arg2 string, arg3 string) error {
 	fake.validateQueryMutex.Lock()
 	ret, specificReturn := fake.validateQueryReturnsOnCall[len(fake.validateQueryArgsForCall)]
-	fake.validateQueryArgsForCall = append(fake.validateQueryArgsForCall, struct {
-		arg1 context.Context
-		arg2 string
-		arg3 string
-	}{arg1, arg2, arg3})
+	fake.validateQueryArgsForCall = append(fake.validateQueryArgsForCall, FakePromQLValidateQueryArgs{arg1, arg2, arg3})
 	stub := fake.ValidateQueryStub
 	fakeReturns := fake.validateQueryReturns
 	fake.recordInvocation("ValidateQuery", []interface{}{arg1, arg2, arg3})
@@ -376,7 +407,15 @@ func (fake *FakePromQL) ValidateQueryArgsForCall(i int) (context.Context, string
 	fake.validateQueryMutex.RLock()
 	defer fake.validateQueryMutex.RUnlock()
 	argsForCall := fake.validateQueryArgsForCall[i]
-	return argsForCall.arg1, argsForCall.arg2, argsForCall.arg3
+	return argsForCall.Arg1, argsForCall.Arg2, argsForCall.Arg3
+}
+
+func (fake *FakePromQL) ValidateQueryArgs() []FakePromQLValidateQueryArgs {
+	fake.validateQueryMutex.RLock()
+	defer fake.validateQueryMutex.RUnlock()
+	args := make([]FakePromQLValidateQueryArgs, len(fake.validateQueryArgsForCall))
+	copy(args, fake.validateQueryArgsForCall)
+	return args
 }
 
 func (fake *FakePromQL) ValidateQueryReturns(result1 error) {
@@ -412,9 +451,18 @@ func (fake *FakePromQL) Invocations() map[string][][]interface{} {
 	return copiedInvocations
 }
 
+func (fake *FakePromQL) CallOrder() []string {
+	fake.invocationsMutex.RLock()
+	defer fake.invocationsMutex.RUnlock()
+	order := make([]string, len(fake.callOrder))
+	copy(order, fake.callOrder)
+	return order
+}
+
 func (fake *FakePromQL) recordInvocation(key string, args []interface{}) {
 	fake.invocationsMutex.Lock()
 	defer fake.invocationsMutex.Unlock()
+	fake.callOrder = append(fake.callOrder, key)
 	if fake.invocations == nil {
 		fake.invocations = map[string][][]interface{}{}
 	}
